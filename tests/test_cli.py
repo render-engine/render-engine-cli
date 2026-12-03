@@ -55,11 +55,10 @@ def test_import_lib_gets_site():
     pass
 
 
-def test_collection_call(tmp_path_factory):
+def test_collection_call(tmp_path):
     """Tests that you can get content from the parser using `new_entry`"""
     test_collection = Collection()
-    content_path1 = tmp_path_factory.getbasetemp()
-    filepath = content_path1 / "test.md"
+    filepath = tmp_path / "test.md"
     content = create_collection_entry(
         collection=test_collection, content=None, foo="bar", filepath=filepath, editor=None
     )
@@ -71,11 +70,10 @@ def test_collection_call(tmp_path_factory):
     assert post["foo"] == "bar"
 
 
-def test_collection_call_with_content(tmp_path_factory):
+def test_collection_call_with_content(tmp_path):
     """Tests that you can get content from the parser using `new_entry`"""
     test_collection = Collection()
-    content_path1 = tmp_path_factory.getbasetemp()
-    filepath = content_path1 / "test.md"
+    filepath = tmp_path / "test.md"
     create_collection_entry(
         content="This is a test", collection=test_collection, foo="bar", filepath=filepath, editor=None
     )
@@ -160,11 +158,10 @@ def test_config_loading_invalid_file(tmp_path, monkeypatch, capsys):
     CliConfig().load_config(str(config_file))
 
 
-def test_collection_entry_with_custom_attributes(tmp_path_factory):
+def test_collection_entry_with_custom_attributes(tmp_path):
     """Tests that custom attributes are passed through to collection entry"""
     test_collection = Collection()
-    content_path1 = tmp_path_factory.getbasetemp()
-    filepath = content_path1 / "test.md"
+    filepath = tmp_path / "test.md"
 
     create_collection_entry(
         content="Test content",
