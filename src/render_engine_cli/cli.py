@@ -73,7 +73,7 @@ def init(args: tuple[str, ...]) -> None:
     """Create a new Render Engine site."""
     from render_engine.init.__main__ import main
 
-    main(list(args), prog="render-engine init")
+    main(args, prog="render-engine init")
 
 
 @app.command

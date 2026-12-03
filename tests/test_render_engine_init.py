@@ -23,12 +23,11 @@ def test_init_is_listed_in_the_help(runner):
 def test_init_passes_the_arguments_to_render_engine(runner, mocker):
     """All arguments after `init` are passed to render-engine's init, with the CLI's command name."""
     main = mocker.patch("render_engine.init.__main__.main")
+    args = ("--no-input", "-o", "sites", "-e", '{"site_title": "My Blog"}')
 
-    runner.invoke(app, ["init", "--no-input", "-o", "sites", "-e", '{"site_title": "My Blog"}'])
+    runner.invoke(app, ["init", *args])
 
-    main.assert_called_once_with(
-        ["--no-input", "-o", "sites", "-e", '{"site_title": "My Blog"}'], prog="render-engine init"
-    )
+    main.assert_called_once_with(args, prog="render-engine init")
 
 
 def test_init_help_shows_the_init_options(runner):
